@@ -179,6 +179,7 @@ funcion transicion(estado_actual, accion):
         return accion.destino
     si no:
         return estado_actual  // acción inválida
+```
 
 ---
 
