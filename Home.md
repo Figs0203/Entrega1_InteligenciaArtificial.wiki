@@ -156,7 +156,7 @@ costo( ir_a("Belén") ) = 2.5 km
 ## **Representación gráfica del espacio de estados**
 
 El grafo del problema podría representarse así (ejemplo simplificado):
-
+```
    [Robledo]
        |
   2 km |
@@ -166,7 +166,7 @@ El grafo del problema podría representarse así (ejemplo simplificado):
 2.5 km |
        |
     [Belén]
-
+```
 
 Cada nodo es un **barrio** y cada arista indica la **distancia o tiempo** entre ellos.
 
