@@ -89,3 +89,94 @@ Se utilizará **A\*** como algoritmo principal para el agente de búsqueda, debi
 - Número de nodos explorados.
 - Tiempo de ejecución.
 - Longitud de la ruta obtenida.
+
+---
+
+# Paso 3 – Definición del espacio de estados
+
+A continuación, se describe la estructura del problema en términos de **espacio de estados** para el agente de búsqueda del repartidor en Medellín.
+
+---
+
+## **States (Estados)**
+Un **estado** representa la ubicación actual del repartidor en un barrio específico de Medellín.  
+Formalmente, un estado se puede representar como:
+
+Estado = { barrio_actual }
+
+Ejemplo:
+
+Estado = { "Laureles" }
+
+---
+
+## **Actions (Acciones)**
+Las **acciones** posibles desde un estado corresponden a los movimientos hacia barrios vecinos conectados por calles transitables.
+
+Ejemplo de acciones desde el barrio `"Laureles"`:
+
+Acciones = { ir_a("Estadio"), ir_a("Belén"), ir_a("San Joaquín") }
+
+---
+
+## **Result (Modelo de transición)**
+El **modelo de transición** define el cambio de estado al ejecutar una acción.  
+Si el repartidor está en `barrio_actual` y toma la acción `ir_a(barrio_vecino)`, el nuevo estado será:
+
+nuevo_estado = { barrio_vecino }
+
+Ejemplo:
+
+Ejemplo:
+Estado actual: { "Laureles" }
+Acción: ir_a("Estadio")
+Nuevo estado: { "Estadio" }
+
+---
+
+## **Action cost (Costo de acción)**
+El **costo** de cada acción puede representarse como:
+
+- **Distancia física** entre barrios (en kilómetros).
+- **Tiempo estimado** de desplazamiento (en minutos), considerando tráfico y condiciones de la vía.
+
+Formalmente:
+
+costo( ir_a(barrio_vecino) ) = distancia(barrio_actual, barrio_vecino)
+o tiempo(barrio_actual, barrio_vecino)
+
+
+Ejemplo:
+
+costo( ir_a("Estadio") ) = 1.2 km
+costo( ir_a("Belén") ) = 2.5 km
+
+---
+
+## **Representación gráfica del espacio de estados**
+
+El grafo del problema podría representarse así (ejemplo simplificado):
+
+    [Robledo]
+       |
+ 2 km  |
+       |
+[San Cristóbal]---3 km---[Laureles]---1.2 km---[Estadio]
+       |
+2.5 km |
+       |
+    [Belén]
+
+
+Cada nodo es un **barrio** y cada arista indica la **distancia o tiempo** entre ellos.
+
+---
+
+## **Pseudocódigo de transición**
+```pseudo
+funcion transicion(estado_actual, accion):
+    si accion en vecinos(estado_actual):
+        return accion.destino
+    si no:
+        return estado_actual  // acción inválida
+
