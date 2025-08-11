@@ -157,9 +157,9 @@ costo( ir_a("Belén") ) = 2.5 km
 
 El grafo del problema podría representarse así (ejemplo simplificado):
 
-    [Robledo]
+   [Robledo]
        |
- 2 km  |
+  2 km |
        |
 [San Cristóbal]---3 km---[Laureles]---1.2 km---[Estadio]
        |
