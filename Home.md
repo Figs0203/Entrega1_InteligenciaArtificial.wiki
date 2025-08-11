@@ -198,9 +198,7 @@ Sea:
 
 La heurística propuesta es la **distancia en línea recta** entre los barrios, calculada con la fórmula de distancia euclidiana:
 
-\[
-h(n) = \sqrt{(x_n - x_{meta})^2 + (y_n - y_{meta})^2}
-\]
+h(n) = √( (xₙ - xₘₑₜₐ)² + (yₙ - yₘₑₜₐ)² )
 
 Donde:
 - `(x_n, y_n)` = coordenadas del barrio actual `n`
@@ -208,9 +206,7 @@ Donde:
 
 En caso de trabajar con un mapa cuadriculado o sin coordenadas reales, puede emplearse la **distancia Manhattan**:
 
-\[
-h(n) = |x_n - x_{meta}| + |y_n - y_{meta}|
-\]
+h(n) = |xₙ - xₘₑₜₐ| + |yₙ - yₘₑₜₐ|
 
 ---
 
@@ -228,9 +224,7 @@ Esto proporciona una estimación optimista del costo real, lo que es clave para 
 
 - **Consistente** ✅  
   Cumple la desigualdad triangular: para cualquier nodo `n` y vecino `n'`:
-  \[
-  h(n) \leq costo(n, n') + h(n')
-  \]
+h(n) ≤ costo(n, n') + h(n')
   Esto asegura que el valor de `f(n)` en A\* nunca disminuya, lo que permite no reabrir nodos ya visitados.
 
 ---
