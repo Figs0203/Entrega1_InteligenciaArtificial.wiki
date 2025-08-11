@@ -47,3 +47,45 @@ Se evaluará cada algoritmo en términos de:
 
 En fases posteriores, este mismo contexto se ampliará para incluir un **algoritmo genético** que optimice el orden de entrega de múltiples pedidos en la ciudad.  
 Sin embargo, en esta primera etapa nos enfocaremos **únicamente** en el cálculo de la ruta más corta para una entrega individual.
+
+---
+
+# Paso 2 – Justificación del algoritmo
+
+Para resolver este problema, se han considerado y analizado dos algoritmos principales:
+
+---
+
+## **1. Breadth-First Search (BFS)** – Búsqueda ciega
+- **Completitud**: Garantiza encontrar una solución si existe, ya que explora todos los nodos nivel por nivel.  
+- **Optimalidad**: Encuentra la ruta más corta únicamente si todas las aristas tienen el mismo costo.  
+- **Complejidad en memoria**: Alta, ya que debe almacenar todos los nodos en la frontera de exploración (*O(b^d)*, donde *b* es el factor de ramificación y *d* la profundidad de la solución).  
+- **Complejidad temporal**: Alta para grafos grandes (*O(b^d)*), ya que explora indiscriminadamente.  
+- **Ventaja**: Sencillo de implementar y útil para validación inicial del problema.  
+- **Desventaja**: Ineficiente cuando el grafo es grande o los costos de las aristas varían.
+
+---
+
+## **2. A* Search** – Búsqueda informada
+- **Completitud**: Garantiza encontrar una solución si existe y si la heurística es admisible (no sobreestima el costo real).  
+- **Optimalidad**: Encuentra la ruta óptima si la heurística es admisible y consistente.  
+- **Complejidad en memoria**: Alta, ya que mantiene todos los nodos generados en memoria (*O(b^d)* en el peor caso).  
+- **Complejidad temporal**: Generalmente más eficiente que BFS, ya que guía la exploración usando la heurística (*O(b^d)* en el peor caso, pero con poda significativa en grafos grandes).  
+- **Ventaja**: Menor exploración innecesaria y mejor rendimiento en la práctica.  
+- **Desventaja**: Requiere definir una heurística adecuada.  
+
+**Heurística propuesta**: Distancia en línea recta (*distancia euclidiana*) o número de calles mínimas entre dos barrios (*distancia Manhattan* en grafo cuadriculado).
+
+---
+
+## **Algoritmo elegido**
+
+Se utilizará **A\*** como algoritmo principal para el agente de búsqueda, debido a que:
+- Es **completo** y **óptimo** si la heurística es correcta.  
+- Reduce la exploración innecesaria en comparación con BFS.  
+- Permite incorporar información realista como distancias o tiempos estimados entre barrios.  
+
+**BFS** se implementará también como algoritmo de referencia para comparar:
+- Número de nodos explorados.
+- Tiempo de ejecución.
+- Longitud de la ruta obtenida.
