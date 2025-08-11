@@ -180,3 +180,63 @@ funcion transicion(estado_actual, accion):
     si no:
         return estado_actual  // acción inválida
 
+---
+
+# Paso 4 – Diseño de la heurística
+
+Para este problema utilizaremos el algoritmo **A\***, el cual requiere una **función heurística** `h(n)` que estime el costo mínimo desde el nodo actual `n` hasta el nodo objetivo.
+
+---
+
+## **Definición matemática**
+
+Sea:
+- `n` = nodo actual (barrio actual del repartidor)
+- `meta` = nodo objetivo (barrio destino)
+- `h(n)` = estimación del costo mínimo desde `n` hasta `meta`
+
+La heurística propuesta es la **distancia en línea recta** entre los barrios, calculada con la fórmula de distancia euclidiana:
+
+\[
+h(n) = \sqrt{(x_n - x_{meta})^2 + (y_n - y_{meta})^2}
+\]
+
+Donde:
+- `(x_n, y_n)` = coordenadas del barrio actual `n`
+- `(x_meta, y_meta)` = coordenadas del barrio destino
+
+En caso de trabajar con un mapa cuadriculado o sin coordenadas reales, puede emplearse la **distancia Manhattan**:
+
+\[
+h(n) = |x_n - x_{meta}| + |y_n - y_{meta}|
+\]
+
+---
+
+## **Origen de la heurística**
+
+La distancia en línea recta surge del supuesto de que, en el mejor de los casos, el repartidor podría ir directamente desde el barrio actual hasta el barrio destino sin obstáculos ni desvíos.  
+Esto proporciona una estimación optimista del costo real, lo que es clave para mantener la admisibilidad en A\*.
+
+---
+
+## **Propiedades de la heurística**
+
+- **Admisible** ✅  
+  La heurística nunca sobreestima el costo real, ya que la distancia en línea recta siempre es menor o igual que cualquier camino posible en el grafo de calles.
+
+- **Consistente** ✅  
+  Cumple la desigualdad triangular: para cualquier nodo `n` y vecino `n'`:
+  \[
+  h(n) \leq costo(n, n') + h(n')
+  \]
+  Esto asegura que el valor de `f(n)` en A\* nunca disminuya, lo que permite no reabrir nodos ya visitados.
+
+---
+
+## **Conclusión**
+
+Se utilizará la **distancia euclidiana** como heurística principal para A\*, y la **distancia Manhattan** como alternativa en casos donde la representación del mapa sea en cuadrícula.  
+Ambas garantizan que el algoritmo A\* sea **completo** y **óptimo** en este contexto.
+
+
