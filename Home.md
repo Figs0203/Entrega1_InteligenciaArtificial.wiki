@@ -219,10 +219,10 @@ Esto proporciona una estimación optimista del costo real, lo que es clave para 
 
 ## **Propiedades de la heurística**
 
-- **Admisible** ✅  
+- **Admisible** 
   La heurística nunca sobreestima el costo real, ya que la distancia en línea recta siempre es menor o igual que cualquier camino posible en el grafo de calles.
 
-- **Consistente** ✅  
+- **Consistente** 
   Cumple la desigualdad triangular: para cualquier nodo `n` y vecino `n'`:
 h(n) ≤ costo(n, n') + h(n')
   Esto asegura que el valor de `f(n)` en A\* nunca disminuya, lo que permite no reabrir nodos ya visitados.
