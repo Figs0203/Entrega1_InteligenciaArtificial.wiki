@@ -236,9 +236,12 @@ Ambas garantizan que el algoritmo A\* sea **completo** y **óptimo** en este con
 
 # Paso 6 – Presentación de resultados
 
-Para A*
+## Para A*
+
 El camino encontrado: Robledo -> Laureles -> Estadio
+
 El número de nodos explorados: 7, los cuales son:
+
 - Robledo
 - Laureles
 - Doce de Octubre
