@@ -234,4 +234,16 @@ h(n) ≤ costo(n, n') + h(n')
 Se utilizará la **distancia euclidiana** como heurística principal para A\*, y la **distancia Manhattan** como alternativa en casos donde la representación del mapa sea en cuadrícula.  
 Ambas garantizan que el algoritmo A\* sea **completo** y **óptimo** en este contexto.
 
+# Paso 6 – Presentación de resultados
 
+Para A*
+El camino encontrado: Robledo -> Laureles -> Estadio
+El número de nodos explorados: 7, los cuales son:
+- Robledo
+- Laureles
+- Doce de Octubre
+- San Cristóbal
+- Centro
+- Belén
+- Estadio
+Tiempo de ejecución: 0.002020 segundos
