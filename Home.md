@@ -249,4 +249,21 @@ El número de nodos explorados: 7, los cuales son:
 - Centro
 - Belén
 - Estadio
+
 Tiempo de ejecución: 0.002020 segundos
+
+## Para BFS
+
+El camino encontrado: Robledo -> Laureles -> Estadio
+
+El número de nodos explorados: 7, los cuales son 
+
+- Robledo
+- Laureles
+- Doce de Octubre
+- San Cristóbal
+- Centro
+- Belén
+- Estadio
+
+Tiempo de ejecución: 0.000429 segundos
